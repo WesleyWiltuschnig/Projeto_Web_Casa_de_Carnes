@@ -1,39 +1,93 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #a71d1d 0%, #4a0000 100%); /* Vermelho Açougue */
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #a71d1d 0%, #4a0000 100%);
     min-height: 100vh;
-    padding: 20px;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
 }
 
 .container {
-    max-width: 700px;
-    margin: auto;
+    width: 100%;
+    max-width: 600px;
     background: white;
-    border-radius: 16px;
-    padding: 25px;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
 }
 
 .card-resumo {
     background: linear-gradient(135deg, #d32f2f, #b71c1c);
     color: white;
-    padding: 20px;
-    border-radius: 12px;
+    padding: 25px;
+    border-radius: 15px;
     text-align: center;
-    margin-bottom: 25px;
+    margin-bottom: 30px;
+}
+
+.alerta {
+    background: #fff3cd;
+    color: #856404;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 15px;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.oculto { display: none; }
+
+.form-cadastro {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.form-cadastro input {
+    padding: 12px;
+    border: 2px solid #eee;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.form-cadastro button {
+    background: #27ae60;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.form-cadastro button:hover { background: #219150; }
+
+.lista-produtos { list-style: none; }
+
+.lista-produtos li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
 }
 
 .lista-produtos li.estoque-baixo {
-    border-left: 4px solid #dc3545;
     background: #fff5f5;
+    border-left: 5px solid #d32f2f;
 }
 
 .btn-remover {
-    background: #dc3545;
+    background: #ff4757;
     color: white;
     border: none;
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
     cursor: pointer;
+    margin-left: 15px;
 }

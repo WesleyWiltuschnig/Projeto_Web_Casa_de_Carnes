@@ -1,23 +1,35 @@
-<div class="container">
-    <div class="card-resumo">
-        <h2>🥩 Estoque da Casa de Carnes</h2>
-        <h1 id="valorInventario">R$ 0,00</h1>
-        <p id="totalItens">0 cortes cadastrados</p>
-        <div id="alertaGeral" class="alerta oculto">
-            ⚠️ Atenção: Há cortes com estoque crítico!
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Estoque - Casa de Carnes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card-resumo">
+            <h2>🥩 Estoque da Casa de Carnes</h2>
+            <h1 id="valorInventario">R$ 0,00</h1>
+            <p id="totalItens">0 cortes cadastrados</p>
+            <div id="alertaGeral" class="alerta oculto">
+                ⚠️ Atenção: Há cortes com estoque crítico!
+            </div>
+        </div>
+
+        <div class="form-cadastro">
+            <input type="text" id="inputNome" placeholder="Nome do corte (ex: Picanha)">
+            <input type="number" id="inputQtd" placeholder="Quantidade (kg)" min="1">
+            <input type="number" id="inputPreco" placeholder="Custo por kg (R$)" step="0.01" min="0">
+            <button onclick="adicionarProduto()">+ Adicionar</button>
+        </div>
+
+        <div class="lista-container">
+            <h3>Cortes em Estoque</h3>
+            <ul id="listaProdutos" class="lista-produtos"></ul>
+            <p id="mensagemVazia" class="vazio">Nenhum corte cadastrado ainda.</p>
         </div>
     </div>
-
-    <div class="form-cadastro">
-        <input type="text" id="inputNome" placeholder="Nome do corte (ex: Picanha)">
-        <input type="number" id="inputQtd" placeholder="Quantidade (kg)" min="1">
-        <input type="number" id="inputPreco" placeholder="Custo por kg (R$)" step="0.01" min="0">
-        <button onclick="adicionarProduto()">+ Adicionar</button>
-    </div>
-
-    <div class="lista-container">
-        <h3>Cortes em Estoque</h3>
-        <ul id="listaProdutos" class="lista-produtos"></ul>
-        <p id="mensagemVazia" class="vazio">Nenhum corte cadastrado ainda.</p>
-    </div>
-</div>
+    <script src="JS_Projeto_Final_Casa_de_Carnes.js"></script>
+</body>
+</html>
