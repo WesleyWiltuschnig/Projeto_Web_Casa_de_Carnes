@@ -1,9 +1,7 @@
 const LIMITE_ESTOQUE_BAIXO = 10; 
 
-// Carrega os dados do localStorage ao iniciar, ou começa com array vazia se não houver dados
 let produtos = JSON.parse(localStorage.getItem('estoque_carnes')) || [];
 
-// Chama a função para renderizar o que já estiver salvo ao carregar a página
 window.onload = atualizarTela;
 
 function adicionarProduto() {
@@ -24,7 +22,7 @@ function adicionarProduto() {
     };
 
     produtos.push(novoProduto);
-    salvarDados(); // Salva no localStorage
+    salvarDados();
     
     // Limpa campos
     document.getElementById('inputNome').value = "";
@@ -73,13 +71,12 @@ function atualizarTela() {
     valorTotalEl.innerText = `R$ ${valorTotalInventario.toFixed(2)}`;
     totalItensEl.innerText = `${produtos.length} corte(s) cadastrado(s)`;
 
-    // Gerenciar alertas e classes visuais [cite: 95, 96, 97]
     temEstoqueBaixo ? alertaEl.classList.remove('oculto') : alertaEl.classList.add('oculto');
     produtos.length === 0 ? mensagemVaziaEl.classList.remove('oculto') : mensagemVaziaEl.classList.add('oculto');
 }
 
 function removerItem(id) {
     produtos = produtos.filter(item => item.id !== id);
-    salvarDados(); // Atualiza o localStorage após remover
+    salvarDados();
     atualizarTela();
 }
